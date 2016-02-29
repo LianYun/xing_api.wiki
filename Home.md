@@ -35,9 +35,11 @@ val userFollowers: Future[List[User]]        = xing.getUserFollowers(userId)    
 val comments: Future[List[Comment]]          = xing.getAllComments(page)            //
 
 // login
-val isLogin: Future[String]    = xing.login(email, password)       // 会返回一个token对象
-val attendees: Future[List[User]] = xing.getConferenceAttendees(isLogin, conferenceId)   // 如果过期
-val newConf: Future[Conference] = xing.newConference(isLogin, conference)
+val isLogin: Future[String]                  = xing.login(email, password)       
+              // 会返回一个token对象
+val attendees: Future[List[User]]            = xing.getConferenceAttendees(isLogin, conferenceId)   
+              // 如果过期返回异常信息
+val newConf: Future[Conference]              = xing.newConference(isLogin, conference)
 
 // 其他
 case class ExpireException extends Exception
