@@ -43,6 +43,7 @@ val newConf: Future[Conference]              = xing.newConference(isLogin, confe
 
 // 其他
 case class ExpireException extends Exception
+case class WebsiteException(val code: Int, val message: String) extends Exception
 case class Conference
 case class User
 case class Comment
